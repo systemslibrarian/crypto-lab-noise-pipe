@@ -16,13 +16,13 @@
     "test:publish-request": "node --test tests/publish-request.node.mjs"
   },
   "dependencies": {
-    "@noble/curves": "^2.4.0"
+    "@noble/curves": "^2.5.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.65.1",
+    "@playwright/test": "^1.65.2",
     "typescript": "^7.0.2",
-    "vite": "^8.4.0",
+    "vite": "^8.4.1",
     "vitest": "^5.1.2"
   }
 }
