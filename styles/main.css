@@ -968,6 +968,51 @@ main {
   font-size: 0.8125rem;
 }
 
+/* ----- Further reading (same structure as Hidden Bit's shared list) ----- */
+
+.further-reading {
+  max-width: 56rem;
+  margin: 2rem auto;
+  padding: 1.25rem 1rem 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.further-reading h2 {
+  font-size: 1.125rem;
+  margin-bottom: 0.5rem;
+}
+
+.further-reading > p {
+  margin: 0 0 0.875rem;
+  color: var(--text-secondary);
+  font-size: 0.9375rem;
+  max-width: 70ch;
+}
+
+.reading-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.875rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+.reading-list a {
+  overflow-wrap: anywhere;
+}
+
+.reading-refs {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.reading-why {
+  margin: 0.3rem 0 0;
+  color: var(--text-secondary);
+  max-width: 75ch;
+}
+
 /* ----- Cross-links ----- */
 
 .cross-links-section {
