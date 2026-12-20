@@ -1412,8 +1412,9 @@ export function renderWireGuardPanel(): void {
           <p><strong>Tokens:</strong> <code>e, ee, se, psk</code></p>
           <p>Responder generates ephemeral key, performs ee and se DH operations,
           then mixes the pre-shared key (psk2 modifier — PSK mixed after second message).</p>
-          <p><em>WireGuard:</em> This is the <code>Response</code> message. The PSK adds a
-          post-quantum defensive layer — even if X25519 is broken, the PSK protects the session.</p>
+          <p><em>WireGuard:</em> This is the <code>Response</code> message. Quantum computers exist today, but threatening X25519 this way would require
+          a much larger, fault-tolerant machine. A strong, secret PSK adds a post-quantum defensive layer
+          once it has been mixed in.</p>
         </div>
       </div>
     </div>
