@@ -48,6 +48,8 @@ The **Break it** panel proves security properties by live attack rather than by 
 
 ## Further Reading
 
+The [bibliographic verification record](docs/doi-verification.json) records DOI, byline and edition checks, including catalog discrepancies. The existing per-panel scientific notes retain their original review date.
+
 The papers behind the panels, also shown at the foot of the live page. Each entry names the panels that draw on it and what to look for. Every citation was checked against Crossref, DBLP or the publisher's page; the catalog ID is the paper's row in the Crypto Papers Master Catalog.
 
 <!-- reading:start (generated from src/reading.ts — do not edit by hand) -->

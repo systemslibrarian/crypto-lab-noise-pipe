@@ -1,0 +1,147 @@
+{
+  "checkedUtc": "2026-12-21T12:35:12.001450+00:00",
+  "scope": "Existing reading section: DOI/byline/title/year/edition metadata and visible reading interface only. Existing scientific notes, security properties and attack exercises are not re-evaluated or changed.",
+  "records": [
+    {
+      "doi": "10.1109/eurosp.2019.00034",
+      "crossrefDoi": "10.1109/eurosp.2019.00034",
+      "title": "Noise Explorer: Fully Automated Modeling and Verification for Arbitrary Noise Protocols",
+      "authors": [
+        "Nadim Kobeissi",
+        "Georgio Nicolas",
+        "Karthikeyan Bhargavan"
+      ],
+      "year": 2019,
+      "venue": "2019 IEEE European Symposium on Security and Privacy (EuroS&amp;P)",
+      "publisher": "IEEE",
+      "crossrefPages": "356-370",
+      "officialSource": "https://doi.org/10.1109/eurosp.2019.00034",
+      "crossrefSource": "https://api.crossref.org/works/10.1109/eurosp.2019.00034",
+      "catalogId": "EP2018-0766",
+      "catalogRowAtCheck": 25412,
+      "catalogYearAtCheck": 2018,
+      "catalogSourceAtCheck": "https://eprint.iacr.org/2018/766",
+      "displayCitation": "Nadim Kobeissi, Georgio Nicolas and Karthikeyan Bhargavan, “Noise Explorer: Fully Automated Modeling and Verification for Arbitrary Noise Protocols,” 2019 IEEE European Symposium on Security and Privacy (EuroS&P), 2019, pp. 356–370",
+      "editionNote": "Citation identifies the published conference edition; the catalog source/year above may identify a different preprint or revision. No PDF-byte-equivalence claim is made."
+    },
+    {
+      "doi": "10.1007/978-3-030-45374-9_12",
+      "crossrefDoi": "10.1007/978-3-030-45374-9_12",
+      "title": "Flexible Authenticated and Confidential Channel Establishment (fACCE): Analyzing the Noise Protocol Framework",
+      "authors": [
+        "Benjamin Dowling",
+        "Paul Rösler",
+        "Jörg Schwenk"
+      ],
+      "year": 2020,
+      "venue": "Lecture Notes in Computer Science",
+      "publisher": "Springer International Publishing",
+      "crossrefPages": "341-373",
+      "officialSource": "https://doi.org/10.1007/978-3-030-45374-9_12",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-030-45374-9_12",
+      "catalogId": "EP2019-0436",
+      "catalogRowAtCheck": 26200,
+      "catalogYearAtCheck": 2019,
+      "catalogSourceAtCheck": "https://eprint.iacr.org/2019/436",
+      "displayCitation": "Benjamin Dowling, Paul Rösler and Jörg Schwenk, “Flexible Authenticated and Confidential Channel Establishment (fACCE): Analyzing the Noise Protocol Framework,” Public-Key Cryptography — PKC 2020, LNCS 12110, 2020, pp. 341–373",
+      "editionNote": "Citation identifies the published conference edition; the catalog source/year above may identify a different preprint or revision. No PDF-byte-equivalence claim is made."
+    },
+    {
+      "doi": "10.14722/ndss.2017.23160",
+      "crossrefDoi": "10.14722/ndss.2017.23160",
+      "title": "WireGuard: Next Generation Kernel Network Tunnel",
+      "authors": [
+        "Jason A. Donenfeld"
+      ],
+      "year": 2017,
+      "venue": "Proceedings 2017 Network and Distributed System Security Symposium",
+      "publisher": "Internet Society",
+      "crossrefPages": null,
+      "officialSource": "https://doi.org/10.14722/ndss.2017.23160",
+      "crossrefSource": "https://api.crossref.org/works/10.14722/ndss.2017.23160",
+      "catalogId": "CL18915",
+      "catalogRowAtCheck": 43948,
+      "catalogYearAtCheck": 2020,
+      "catalogSourceAtCheck": "https://www.wireguard.com/papers/",
+      "displayCitation": "Jason A. Donenfeld, “WireGuard: Next Generation Kernel Network Tunnel,” Network and Distributed System Security Symposium (NDSS 2017), 2017",
+      "editionNote": "Citation identifies the published conference edition; the catalog source/year above may identify a different preprint or revision. No PDF-byte-equivalence claim is made."
+    },
+    {
+      "doi": "10.1007/978-3-319-93387-0_1",
+      "crossrefDoi": "10.1007/978-3-319-93387-0_1",
+      "title": "A Cryptographic Analysis of the WireGuard Protocol",
+      "authors": [
+        "Benjamin Dowling",
+        "Kenneth G. Paterson"
+      ],
+      "year": 2018,
+      "venue": "Lecture Notes in Computer Science",
+      "publisher": "Springer International Publishing",
+      "crossrefPages": "3-21",
+      "officialSource": "https://doi.org/10.1007/978-3-319-93387-0_1",
+      "crossrefSource": "https://api.crossref.org/works/10.1007/978-3-319-93387-0_1",
+      "catalogId": "EP2018-0080",
+      "catalogRowAtCheck": 24815,
+      "catalogYearAtCheck": 2018,
+      "catalogSourceAtCheck": "https://eprint.iacr.org/2018/080",
+      "displayCitation": "Benjamin Dowling and Kenneth G. Paterson, “A Cryptographic Analysis of the WireGuard Protocol,” Applied Cryptography and Network Security — ACNS 2018, LNCS 10892, 2018, pp. 3–21",
+      "editionNote": "Citation identifies the published conference edition; the catalog source/year above may identify a different preprint or revision. No PDF-byte-equivalence claim is made."
+    },
+    {
+      "doi": "10.1109/eurosp.2019.00026",
+      "crossrefDoi": "10.1109/eurosp.2019.00026",
+      "title": "A Mechanised Cryptographic Proof of the WireGuard Virtual Private Network Protocol",
+      "authors": [
+        "Benjamin Lipp",
+        "Bruno Blanchet",
+        "Karthikeyan Bhargavan"
+      ],
+      "year": 2019,
+      "venue": "2019 IEEE European Symposium on Security and Privacy (EuroS&amp;P)",
+      "publisher": "IEEE",
+      "crossrefPages": "231-246",
+      "officialSource": "https://doi.org/10.1109/eurosp.2019.00026",
+      "crossrefSource": "https://api.crossref.org/works/10.1109/eurosp.2019.00026",
+      "catalogId": "CL20299",
+      "catalogRowAtCheck": 45099,
+      "catalogYearAtCheck": 2019,
+      "catalogSourceAtCheck": "https://doi.org/10.1109/EuroSP.2019.00026",
+      "displayCitation": "Benjamin Lipp, Bruno Blanchet and Karthikeyan Bhargavan, “A Mechanised Cryptographic Proof of the WireGuard Virtual Private Network Protocol,” 2019 IEEE European Symposium on Security and Privacy (EuroS&P), 2019, pp. 231–246",
+      "editionNote": "Citation identifies the published conference edition; the catalog source/year above may identify a different preprint or revision. No PDF-byte-equivalence claim is made."
+    }
+  ],
+  "otherReferences": [
+    {
+      "doi": null,
+      "title": "A Spectral Analysis of Noise: A Comprehensive, Automated, Formal Analysis of Diffie-Hellman Protocols",
+      "authors": [
+        "Guillaume Girol",
+        "Lucca Hirschi",
+        "Ralf Sasse",
+        "Dennis Jackson",
+        "Cas Cremers",
+        "David Basin"
+      ],
+      "year": 2020,
+      "publisher": "USENIX Association",
+      "venue": "29th USENIX Security Symposium",
+      "pages": "1857–1874",
+      "officialSource": "https://www.usenix.org/conference/usenixsecurity20/presentation/girol",
+      "noDoiReason": "The publisher’s official BibTeX entry supplies this URL and an ISBN but no DOI.",
+      "editionNote": "Catalog title matches CL465, but its recorded year 2024 and ePrint 2024/1226 source differ from the cited 2020 USENIX publication. Catalog edition/source needs review; no file-equivalence claim is made.",
+      "catalogId": "CL465",
+      "catalogRowAtCheck": 576,
+      "catalogYearAtCheck": 2024,
+      "catalogSourceAtCheck": "https://eprint.iacr.org/2024/1226",
+      "displayCitation": "Guillaume Girol, Lucca Hirschi, Ralf Sasse, Dennis Jackson, Cas Cremers and David Basin, “A Spectral Analysis of Noise: A Comprehensive, Automated, Formal Analysis of Diffie-Hellman Protocols,” 29th USENIX Security Symposium, 2020"
+    }
+  ],
+  "displayOrder": [
+    "EP2018-0766",
+    "CL465",
+    "EP2019-0436",
+    "CL18915",
+    "EP2018-0080",
+    "CL20299"
+  ]
+}
