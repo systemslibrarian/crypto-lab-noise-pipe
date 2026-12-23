@@ -230,11 +230,9 @@ a:hover {
 /* Accent/text/border mapped to this demo's theme vars so it passes axe
    contrast in both themes: --text-secondary/-primary, --accent-primary,
    --border-color. */
-/* The hero is a direct child of <body>, not inside <main>, so it must take
-   main's box itself: the same 56rem column, centred, with the same inline
-   padding at each breakpoint. Without it the title sat flush against the left
-   edge of the viewport and the why-box against the right. */
-.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) auto 1.5rem;max-width:56rem;padding-inline:1rem;}
+/* The hero sits in .page-column with <main>, so it shares the content column's
+   edges; like Hidden Bit's hero it closes with a rule above the exhibit strip. */
+.cl-hero{display:flex;align-items:flex-start;justify-content:space-between;gap:clamp(1rem,4vw,3rem);flex-wrap:wrap;margin:clamp(1rem,3vw,2rem) 0 0;padding:1.25rem 0 1.5rem;border-bottom:1px solid var(--border-color);}
 .cl-hero-main{flex:1 1 22rem;min-width:min(100%,20rem);}
 .cl-hero-title{margin:0;font-size:clamp(1.6rem,3.8vw,2.7rem);font-weight:700;line-height:1.1;letter-spacing:.01em;}
 .cl-hero-sub{margin:.4rem 0 0;font-size:clamp(.9rem,1.6vw,1.05rem);letter-spacing:.01em;opacity:.85;}
@@ -305,12 +303,20 @@ a:hover {
   border: 1px solid var(--border-color);
 }
 
+/* ----- Page column ----- */
+
+/* One column for the hero, <main>, Further reading, Related demos and the
+   footer, so the end of the page has exactly the edges of the exhibit panels. */
+.page-column {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding-inline: 1rem;
+}
+
 /* ----- Main Content ----- */
 
 main {
-  max-width: 56rem;
-  margin: 0 auto;
-  padding: 1rem;
+  padding: 1rem 0;
 }
 
 /* Why This Matters */
@@ -334,48 +340,71 @@ main {
   font-size: 0.9375rem;
 }
 
-/* ----- Panel Tabs ----- */
+/* ----- Exhibit strip (the panel tabs) ----- */
 
 .panel-nav {
   margin-bottom: 1rem;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
 }
 
-[role="tablist"] {
+/* The strip. --strip-line is the cell boundary. It is --control-border's hue
+   made lighter, #76818e, because --control-border (#66717e) falls to 2.85:1
+   against a hovered cell; this one reaches 4.09:1 on a cell, 3.57:1 on a
+   hovered cell and 4.78:1 on the page (dark is the only theme), which the
+   non-text gate (e2e/nontext.ts) measures. Each cell draws its own top and left
+   line as real borders, because that gate judges a control by its borders, not
+   by a box-shadow; the list draws the right and bottom edge, so every cell
+   keeps a 3:1 edge. */
+.exhibit-strip { --strip-line: #76818e; margin: 1.25rem 0; }
+.exhibit-strip > ol,
+.exhibit-strip[role="tablist"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol { margin: 0; }
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
   display: flex;
-  gap: 0.25rem;
-  min-width: max-content;
-  border-bottom: 2px solid var(--border-color);
-  padding-bottom: 0;
-}
-
-[role="tab"] {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 0.625rem 1rem;
-  border: none;
-  border-bottom: 2px solid transparent;
-  background: transparent;
-  color: var(--text-secondary);
-  font-size: 0.875rem;
-  font-weight: 500;
-  cursor: pointer;
-  white-space: nowrap;
-  margin-bottom: -2px;
-  transition: color 0.15s, border-color 0.15s;
-}
-
-[role="tab"]:hover {
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-top: 1px solid var(--strip-line);
+  border-left: 1px solid var(--strip-line);
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  background: var(--bg-card);
   color: var(--text-primary);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
 }
-
-[role="tab"][aria-selected="true"] {
-  color: var(--accent-primary);
-  border-bottom-color: var(--accent-primary);
-  font-weight: 600;
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-secondary); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent-primary) 8%, var(--bg-card)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--accent-primary); outline-offset: -2px; }
+.exhibit-strip-item[aria-selected="true"],
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent-primary); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent-primary); }
+@media (max-width: 760px) {
+  .exhibit-strip > ol,
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd),
+  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
 }
 
 [role="tabpanel"] {
@@ -384,6 +413,7 @@ main {
   border-radius: 8px;
   padding: 1.25rem;
   box-shadow: var(--shadow);
+  scroll-margin-top: 4.75rem;
 }
 
 [role="tabpanel"] h2 {
@@ -968,104 +998,39 @@ main {
   font-size: 0.8125rem;
 }
 
-/* ----- Further reading (same structure as Hidden Bit's shared list) ----- */
+/* ----- Further reading, Related demos, footer (the shared end of the page) ----- */
 
-.further-reading {
-  max-width: 56rem;
-  margin: 2rem auto;
-  padding: 1.25rem 1rem 0;
-  border-top: 1px solid var(--border-color);
-}
-
-.further-reading h2 {
-  font-size: 1.125rem;
-  margin-bottom: 0.5rem;
-}
-
-.further-reading > p {
-  margin: 0 0 0.875rem;
-  color: var(--text-secondary);
-  font-size: 0.9375rem;
-  max-width: 70ch;
-}
-
-.reading-list {
-  margin: 0;
-  padding-left: 1.25rem;
-  display: grid;
-  gap: 0.875rem;
-  font-size: 0.9375rem;
-  line-height: 1.55;
-}
-
-.reading-list a {
-  overflow-wrap: anywhere;
-}
-
-.reading-refs {
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.reading-why {
-  margin: 0.3rem 0 0;
-  color: var(--text-secondary);
-  max-width: 75ch;
-}
-
-/* ----- Cross-links ----- */
-
-.cross-links-section {
-  max-width: 56rem;
-  margin: 2rem auto;
-  padding: 0 1rem;
-}
-
-.cross-links-section h2 {
-  font-size: 1.125rem;
-  margin-bottom: 0.75rem;
-}
-
-.cross-link-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.cross-badge {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0.5rem 1rem;
-  background: var(--bg-card);
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
+#further-reading {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
   border: 1px solid var(--border-color);
-  border-radius: 8px;
+  border-radius: 10px;
+  background: var(--bg-card);
+}
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-secondary); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
   color: var(--accent-primary);
   text-decoration: none;
-  font-size: 0.875rem;
-  font-weight: 500;
-  transition: border-color 0.15s, background 0.15s;
 }
-
-.cross-badge:hover {
-  border-color: var(--accent-primary);
-  background: var(--bg-tertiary);
-}
-
-/* ----- Footer ----- */
-
-.site-footer {
-  text-align: center;
-  padding: 2rem 1rem;
-  margin-top: 2rem;
-  border-top: 1px solid var(--border-color);
-}
-
-.footer-verse {
-  color: var(--text-muted);
-  font-size: 0.875rem;
-  font-style: italic;
-  line-height: 1.6;
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent-primary); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border-color); color: var(--text-secondary); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
 }
 
 /* ----- Responsive: Tablet+ ----- */
@@ -1075,12 +1040,12 @@ main {
     padding: 2rem 2rem;
   }
 
-  main {
-    padding: 1.5rem 2rem;
+  .page-column {
+    padding-inline: 2rem;
   }
 
-  .cl-hero {
-    padding-inline: 2rem;
+  main {
+    padding-block: 1.5rem;
   }
 
   .site-title {
@@ -1111,12 +1076,12 @@ main {
     padding: 2rem 3rem;
   }
 
-  main {
-    padding: 2rem 3rem;
+  .page-column {
+    padding-inline: 3rem;
   }
 
-  .cl-hero {
-    padding-inline: 3rem;
+  main {
+    padding-block: 2rem;
   }
 }
 
@@ -1127,7 +1092,7 @@ main {
     border: 3px solid ButtonText;
   }
 
-  [role="tab"][aria-selected="true"] {
+  .exhibit-strip-item[aria-selected="true"] {
     border-bottom: 3px solid ButtonText;
   }
 }
@@ -1163,7 +1128,7 @@ main {
 .kbd-hint {
   font-size: 0.8125rem;
   color: var(--text-muted);
-  margin-top: 0.5rem;
+  margin: -0.5rem 0 0;
 }
 
 .kbd-hint kbd {
@@ -2425,7 +2390,6 @@ p.predict-answer {
 [data-theme="dark"] .skip-link { background-color: #3f77b6; } /* was #58a6ff on #ffffff = 2.53:1 → 4.64:1 */
 [data-theme="dark"] .category-chip { background-color: #8664b6; } /* was #bc8cff on #ffffff = 2.52:1 → 4.65:1 */
 [data-theme="dark"] .btn-primary { background-color: #3f77b6; } /* was #58a6ff on #ffffff = 2.53:1 → 4.64:1 */
-[data-theme="light"] .cross-badge:hover { background-color: #eef2f5; } /* was #eaeef2 on #0969da = 4.45:1 → 4.61:1 */
 
 
 /* ═══ Accessibility: faint-text contrast overrides (auto-added) ═══ */
@@ -2433,7 +2397,6 @@ p.predict-answer {
 [data-theme="dark"] .status-message,
 [data-theme="dark"] .detail-key,
 [data-theme="dark"] .nonce-note,
-[data-theme="dark"] .footer-verse,
 [data-theme="dark"] .kbd-hint,
 [data-theme="dark"] .premessage-help,
 [data-theme="dark"] .premessage-note,
@@ -2442,7 +2405,6 @@ p.predict-answer {
 [data-theme="light"] .status-message,
 [data-theme="light"] .detail-key,
 [data-theme="light"] .nonce-note,
-[data-theme="light"] .footer-verse,
 [data-theme="light"] .kbd-hint,
 [data-theme="light"] .premessage-help,
 [data-theme="light"] .premessage-note,

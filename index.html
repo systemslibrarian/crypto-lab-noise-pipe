@@ -143,6 +143,9 @@
   <!-- Glossary tooltip floater (positioned by JS) -->
   <div id="glossary-tip" class="glossary-tip" role="tooltip" aria-label="Glossary definition" hidden></div>
 
+  <!-- One content column: the hero, the exhibits, Further reading, Related demos and the footer share its edges. -->
+  <div class="page-column">
+
   <!-- Header -->
   <header class="cl-hero">
     <button
@@ -165,32 +168,19 @@
 
   <!-- Main Content -->
   <main id="main-content">
-    <p class="kbd-hint">
-      Tip: <kbd>←</kbd>/<kbd>→</kbd> step through handshake messages · <kbd>1</kbd>–<kbd>6</kbd> jump to tabs
-    </p>
-
-    <!-- Tab Navigation -->
+    <!-- Exhibit strip: the six panels as tabs, numbered in order -->
     <nav class="panel-nav" aria-label="Demo panels">
-      <div role="tablist" aria-label="Noise Protocol demo panels">
-        <button role="tab" aria-selected="true" aria-controls="panel-pattern" id="tab-pattern" tabindex="0">
-          Pattern Selector
-        </button>
-        <button role="tab" aria-selected="false" aria-controls="panel-walkthrough" id="tab-walkthrough" tabindex="-1">
-          Handshake
-        </button>
-        <button role="tab" aria-selected="false" aria-controls="panel-transport" id="tab-transport" tabindex="-1">
-          Transport
-        </button>
-        <button role="tab" aria-selected="false" aria-controls="panel-breakit" id="tab-breakit" tabindex="-1">
-          Break it
-        </button>
-        <button role="tab" aria-selected="false" aria-controls="panel-comparison" id="tab-comparison" tabindex="-1">
-          Compare
-        </button>
-        <button role="tab" aria-selected="false" aria-controls="panel-wireguard" id="tab-wireguard" tabindex="-1">
-          WireGuard
-        </button>
+      <div class="exhibit-strip" role="tablist" aria-label="Noise Protocol demo panels">
+        <button class="exhibit-strip-item" role="tab" aria-selected="true" aria-controls="panel-pattern" id="tab-pattern" tabindex="0"><span class="exhibit-strip-num" aria-hidden="true">01</span> Pattern Selector</button>
+        <button class="exhibit-strip-item" role="tab" aria-selected="false" aria-controls="panel-walkthrough" id="tab-walkthrough" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">02</span> Handshake</button>
+        <button class="exhibit-strip-item" role="tab" aria-selected="false" aria-controls="panel-transport" id="tab-transport" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">03</span> Transport</button>
+        <button class="exhibit-strip-item" role="tab" aria-selected="false" aria-controls="panel-breakit" id="tab-breakit" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">04</span> Break it</button>
+        <button class="exhibit-strip-item" role="tab" aria-selected="false" aria-controls="panel-comparison" id="tab-comparison" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">05</span> Compare</button>
+        <button class="exhibit-strip-item" role="tab" aria-selected="false" aria-controls="panel-wireguard" id="tab-wireguard" tabindex="-1"><span class="exhibit-strip-num" aria-hidden="true">06</span> WireGuard</button>
       </div>
+      <p class="kbd-hint">
+        Tip: <kbd>←</kbd>/<kbd>→</kbd> step through handshake messages · <kbd>1</kbd>–<kbd>6</kbd> jump to tabs
+      </p>
     </nav>
 
     <!-- Panel 1: Pattern Selector -->
@@ -556,20 +546,11 @@
 
 <!-- END GENERATED RELATED DEMOS -->
 
-  <!-- Footer -->
-  <footer class="site-footer">
-    <p class="footer-related">Related demos:
-      <a href="https://systemslibrarian.github.io/crypto-lab-ratchet-wire/" class="cross-badge" target="_blank" rel="noopener noreferrer">crypto-lab-ratchet-wire</a>
-      <a href="https://systemslibrarian.github.io/crypto-lab-x3dh-wire/" class="cross-badge" target="_blank" rel="noopener noreferrer">crypto-lab-x3dh-wire</a>
-      <a href="https://systemslibrarian.github.io/crypto-lab-hybrid-wire/" class="cross-badge" target="_blank" rel="noopener noreferrer">crypto-lab-hybrid-wire</a>
-      <a href="https://systemslibrarian.github.io/crypto-lab-mls-group/" class="cross-badge" target="_blank" rel="noopener noreferrer">crypto-lab-mls-group</a>
-      <a href="https://systemslibrarian.github.io/crypto-lab-ssh-handshake/" class="cross-badge" target="_blank" rel="noopener noreferrer">crypto-lab-ssh-handshake</a>
-    </p>
-    <p class="footer-verse">
-      "So whether you eat or drink or whatever you do, do it all for the glory of God."
-      <br />— 1 Corinthians 10:31
-    </p>
+  <footer class="scripture-footer">
+    <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>
   </footer>
+
+  </div>
 
   <script type="module" src="./src/main.ts"></script>
 </body>

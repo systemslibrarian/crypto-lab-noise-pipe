@@ -384,7 +384,8 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
  * rule is gone; this assertion is what keeps it gone, and what catches the
  * next wide box — the comparison table, the tab strip and the `white-space:
  * pre` pattern listings are the candidates, each in its own `overflow-x:
- * auto` scroller today.
+ * auto` scroller today. (The tab strip no longer scrolls: it is the shared
+ * exhibit strip, a grid of two columns at phone width.)
  */
 export async function expectNoHorizontalOverflow(page: Page, label: string): Promise<void> {
   const overflow = await page.evaluate(() => {
@@ -395,8 +396,8 @@ export async function expectNoHorizontalOverflow(page: Page, label: string): Pro
     // wide box inside an `overflow: auto` wrapper has a huge bounding rect but
     // is clipped by its scroller and contributes nothing to the document's
     // scroll width — naming it sends you off fixing the wrong element. The
-    // comparison table inside `.comparison-container` and the tab row inside
-    // `.panel-nav` are exactly such decoys at 380px.
+    // comparison table inside `.comparison-container` is exactly such a decoy
+    // at 380px.
     const clipped = (el: Element): boolean => {
       // An absolutely positioned box is clipped by its CONTAINING BLOCK, not by
       // the nearest scroller, so skip ancestors that do not establish one.
@@ -451,9 +452,9 @@ export async function expectNoHorizontalOverflow(page: Page, label: string): Pro
  * focus target arrow keys can then scroll.
  *
  * This page's scrollers satisfy the rule three different ways, which is why
- * the assertion is on the OUTCOME rather than any mechanism: `.panel-nav` and
- * `.comparison-container` scroll at 380px and hold focusable content (the six
- * tabs; every `.compare-cell` button); `#wire-blocks` holds none and carries
+ * the assertion is on the OUTCOME rather than any mechanism:
+ * `.comparison-container` scrolls at 380px and holds focusable content (every
+ * `.compare-cell` button); `#wire-blocks` holds none and carries
  * `tabindex="0"` + `role="region"` in the markup; and each `.pattern-display`
  * listing holds only text, so whether IT overflows at 380px decides whether it
  * needs the same treatment — the kind of width-dependent requirement that only
@@ -692,9 +693,9 @@ export async function scan(page: Page, label: string): Promise<void> {
   // The landmark four are still wanted because they are best-practice rather
   // than WCAG-tagged, so `withTags` alone does not reach them — and this page
   // has the shape they catch: a sticky `role="banner"` top bar above a
-  // `<header class="cl-hero">` that holds an `<aside>`, two `<nav>`s, six
-  // tabpanel `<section>`s and a labelled cross-links `<section>`, with a
-  // `<footer>` behind them.
+  // `<header class="cl-hero">` that holds an `<aside>`, the exhibit strip's
+  // `<nav>`, six tabpanel `<section>`s, the Further reading `<section>` and the
+  // Related demos `<nav>`, with a `<footer>` behind them.
   const wcag = await new AxeBuilder({ page }).withTags(TAGS).analyze();
   const landmarks = await new AxeBuilder({ page })
     .withRules([

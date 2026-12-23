@@ -105,6 +105,9 @@ function setupPanelTabs(): void {
       const target = tab.getAttribute('aria-controls');
       if (!target) return;
       activatePanel(target, tabs, panels);
+      // A click on the exhibit strip brings the panel's top to just under the
+      // sticky top bar (the panel's scroll-margin-top clears the bar).
+      document.getElementById(target)?.scrollIntoView({ block: 'start', behavior: reducedMotion ? 'auto' : 'smooth' });
     });
 
     tab.addEventListener('keydown', (e) => {

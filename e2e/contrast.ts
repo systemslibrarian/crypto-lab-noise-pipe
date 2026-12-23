@@ -55,7 +55,7 @@ import type { Page } from '@playwright/test';
  * the helper report a ratio nothing on screen has:
  *
  *  - TEXT SCROLLED OUT OF A CLIPPING ANCESTOR PAINTS NOTHING. Here the clipping
- *    boxes are `.panel-nav` (the tab strip, `overflow-x: auto`),
+ *    boxes are the exhibit strip (`overflow: hidden`, for its rounded corners),
  *    `.pattern-display` (`white-space: pre; overflow-x: auto` around every
  *    message-sequence listing), `.comparison-container` (the comparison table's
  *    scroller at phone width), `#wire-blocks` (the per-message byte blocks) and
@@ -466,7 +466,7 @@ export async function auditContrast(page: Page, within = 'body *'): Promise<Cont
      * An `overflow: auto` container paints only what falls inside that box.
      * Content scrolled beyond it is not dimmed or partly drawn — it is absent
      * from the frame, and asking what colour it sits on has no answer. Here
-     * that is `.panel-nav` (the tab strip), every `.pattern-display`
+     * that is the exhibit strip, every `.pattern-display`
      * (`white-space: pre` message listings), `.comparison-container` (the
      * comparison table at phone width), `#wire-blocks`, and the
      * `.hex-value`/`.hex-output` boxes.
