@@ -43,7 +43,7 @@
     "doi": "10.1007/bf00124891",
     "catalogId": "CL15540",
     "checkedUtc": "2026-12-23",
-    "note": "Break it: Why a Diffie-Hellman exchange needs authentication: an attacker in the middle who substitutes keys ends up sharing a key with each side, which is what card 2 does to a pattern that trusts a pre-known rs nobody verified. The paper’s Station-to-Station protocol authenticates the exchange with signatures, where Noise uses DH with static keys, and the paper defines perfect forward secrecy, the property card 6 shows holding when both static keys are stolen after the session."
+    "note": "Break it: Why a Diffie-Hellman exchange needs authentication: an attacker in the middle who substitutes its own public keys can end up sharing a key with each side. Card 2 runs one half of that against a pattern that trusts a pre-known rs nobody verified: the attacker answers in the responder’s place and ends up holding the initiator’s transport key. The paper’s Station-to-Station protocol authenticates the exchange with signatures, where Noise uses DH with static keys, and the paper defines perfect forward secrecy, the property card 6 shows holding when both static keys are stolen after the session."
   },
   {
     "label": "Break it",
