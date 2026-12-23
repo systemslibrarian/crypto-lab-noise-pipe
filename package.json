@@ -6,14 +6,16 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run test:publish-request && tsc && vite build",
+    "build": "npm run reading:check && npm run test:publish-request && tsc && vite build",
     "preview": "vite preview",
     "deploy": "gh workflow run pages.yml --repo systemslibrarian/crypto-lab-noise-pipe --ref main",
     "test": "vitest run",
     "test:e2e": "playwright test",
     "test:claims": "playwright test e2e/claims.spec.ts",
     "test:a11y": "playwright test e2e/a11y.spec.ts",
-    "test:publish-request": "node --test tests/publish-request.node.mjs"
+    "test:publish-request": "node --test tests/publish-request.node.mjs",
+    "reading:write": "node scripts/reading-sync.mjs write",
+    "reading:check": "node scripts/reading-sync.mjs check"
   },
   "dependencies": {
     "@noble/curves": "^2.5.0"

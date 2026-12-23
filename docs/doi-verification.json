@@ -108,9 +108,46 @@
       "catalogSourceAtCheck": "https://doi.org/10.1109/EuroSP.2019.00026",
       "displayCitation": "Benjamin Lipp, Bruno Blanchet and Karthikeyan Bhargavan, “A Mechanised Cryptographic Proof of the WireGuard Virtual Private Network Protocol,” 2019 IEEE European Symposium on Security and Privacy (EuroS&P), 2019, pp. 231–246",
       "editionNote": "Citation identifies the published conference edition; the catalog source/year above may identify a different preprint or revision. No PDF-byte-equivalence claim is made."
+    },
+    {
+      "doi": "10.1007/bf00124891",
+      "title": "Authentication and authenticated key exchanges",
+      "authors": [
+        "Whitfield Diffie",
+        "Paul C. van Oorschot",
+        "Michael J. Wiener"
+      ],
+      "year": 1992,
+      "venue": "Designs, Codes and Cryptography",
+      "volume": "2",
+      "issue": "2",
+      "pages": "107-125",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/bf00124891",
+      "openalexId": "W1994386233",
+      "officialSource": "https://doi.org/10.1007/bf00124891",
+      "catalogId": "CL15540",
+      "catalogYearAtCheck": 1992,
+      "displayCitation": "Whitfield Diffie, Paul C. van Oorschot and Michael J. Wiener, “Authentication and Authenticated Key Exchanges,” Designs, Codes and Cryptography 2(2), 1992, pp. 107–125",
+      "checkedUtc": "2026-12-23",
+      "checkNote": "Title, year and first author match the Master Catalog row (title case aside). OpenAlex has no abstract for this paper."
     }
   ],
   "otherReferences": [
+    {
+      "doi": null,
+      "title": "The Noise Protocol Framework",
+      "authors": [
+        "Trevor Perrin"
+      ],
+      "year": 2018,
+      "edition": "Revision 34",
+      "officialSource": "https://noiseprotocol.org/noise.html",
+      "noDoiReason": "Published as a specification on the Noise Protocol website, which issues no DOI; OpenAlex has no record of it, and the Master Catalog row CL18654 has no DOI either.",
+      "catalogId": "CL18654",
+      "catalogYearAtCheck": 2018,
+      "displayCitation": "Trevor Perrin, “The Noise Protocol Framework,” revision 34, 2018",
+      "checkedUtc": "2026-12-23"
+    },
     {
       "doi": null,
       "title": "A Spectral Analysis of Noise: A Comprehensive, Automated, Formal Analysis of Diffie-Hellman Protocols",
@@ -134,12 +171,37 @@
       "catalogYearAtCheck": 2024,
       "catalogSourceAtCheck": "https://eprint.iacr.org/2024/1226",
       "displayCitation": "Guillaume Girol, Lucca Hirschi, Ralf Sasse, Dennis Jackson, Cas Cremers and David Basin, “A Spectral Analysis of Noise: A Comprehensive, Automated, Formal Analysis of Diffie-Hellman Protocols,” 29th USENIX Security Symposium, 2020"
+    },
+    {
+      "doi": null,
+      "title": "Nonce-Disrespecting Adversaries: Practical Forgery Attacks on GCM in TLS",
+      "authors": [
+        "Hanno Böck",
+        "Aaron Zauner",
+        "Sean Devlin",
+        "Juraj Somorovsky",
+        "Philipp Jovanovic"
+      ],
+      "year": 2016,
+      "venue": "USENIX Workshop on Offensive Technologies (WOOT 2016)",
+      "metadataSource": "https://api.openalex.org/works/W2488274487",
+      "officialSource": "https://eprint.iacr.org/2016/475",
+      "noDoiReason": "The USENIX WOOT 2016 paper has no DOI; OpenAlex (W2488274487) lists only a later Zenodo deposit DOI, so the IACR ePrint version that the Master Catalog row records is linked.",
+      "editionNote": "OpenAlex records year 2017 and a Zenodo deposit DOI (10.5281/zenodo.3610301) for a later copy; the Master Catalog row records the 2016 IACR ePrint version, which is linked.",
+      "catalogId": "CL230",
+      "catalogYearAtCheck": 2016,
+      "catalogSourceAtCheck": "https://eprint.iacr.org/2016/475",
+      "displayCitation": "Hanno Böck, Aaron Zauner, Sean Devlin, Juraj Somorovsky and Philipp Jovanovic, “Nonce-Disrespecting Adversaries: Practical Forgery Attacks on GCM in TLS,” USENIX Workshop on Offensive Technologies (WOOT 2016), 2016",
+      "checkedUtc": "2026-12-23"
     }
   ],
   "displayOrder": [
+    "CL18654",
     "EP2018-0766",
     "CL465",
     "EP2019-0436",
+    "CL15540",
+    "CL230",
     "CL18915",
     "EP2018-0080",
     "CL20299"

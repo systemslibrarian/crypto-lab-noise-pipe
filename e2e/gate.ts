@@ -225,20 +225,28 @@ export async function assertSingleBanner(page: Page): Promise<void> {
  * reliably visible to a source grep, because a role can be assigned as a JS
  * property in an element-creation helper rather than as markup. Ask the DOM.
  *
- * This lab's only real `<ul>`s are the WireGuard panel's "Why IKpsk2?" list
- * and nothing else; its `role="list"` containers (`.step-logs`,
- * `.wg-messages`) are `<div>`s building the role up rather than `<ul>`s
- * tearing it down, and their children carry `role="listitem"`. Never empty
- * today — a property of the content, not the code, which is exactly why the
- * assertion is cheap enough to keep.
+ * This lab's own `<ul>`s are the WireGuard panel's "Why IKpsk2?" list, with
+ * no role; its `role="list"` containers (`.step-logs`, `.wg-messages`) are
+ * `<div>`s building the role up rather than `<ul>`s tearing it down, and their
+ * children carry `role="listitem"`. The two lists the shared reading script
+ * generates at the end of the page, Further reading and Related demos, are
+ * `<ul role="list">`, which restores the list semantics Safari drops from a
+ * list styled `list-style: none`. So the one explicit role allowed is `list`,
+ * and only on a list that has children: any other role still fails, and so
+ * does an empty `role="list"`, the second failure mode above.
  */
 export async function assertListSemantics(page: Page): Promise<void> {
   const broken = await page.$$eval('ul[role], ol[role]', (els) =>
-    els.map(
-      (e) => `${e.tagName.toLowerCase()}[role=${e.getAttribute('role')}] with ${e.children.length} children`
-    )
+    els
+      .filter((e) => e.getAttribute('role') !== 'list' || e.children.length === 0)
+      .map(
+        (e) => `${e.tagName.toLowerCase()}[role=${e.getAttribute('role')}] with ${e.children.length} children`
+      )
   );
-  expect(broken, 'an explicit role on a list deletes its list semantics').toEqual([]);
+  expect(
+    broken,
+    'an explicit non-list role on a list deletes its semantics; an empty role="list" fails aria-required-children'
+  ).toEqual([]);
 }
 
 /**
