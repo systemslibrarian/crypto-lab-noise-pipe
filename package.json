@@ -18,13 +18,13 @@
     "reading:check": "node scripts/reading-sync.mjs check"
   },
   "dependencies": {
-    "@noble/curves": "^2.5.0"
+    "@noble/curves": "^2.5.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.66.0",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.3",
+    "@playwright/test": "^1.66.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
     "vitest": "^5.1.2"
   }
 }
