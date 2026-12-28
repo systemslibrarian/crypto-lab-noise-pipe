@@ -286,7 +286,7 @@ export const PATTERNS: Record<string, PatternInfo> = {
     realWorld: 'Peer-to-peer with pre-shared identity keys',
     vsTLS: 'Like mutual-TLS with pinned certs, but zero bytes of identity flow over the wire — both keys are pre-shared.',
     specNotes: {
-      forwardSecrecy: 'Message 1 is `e, es, ss`: its payload is encrypted using the two parties\' static keys before `ee` runs, so it is graded destination 2. Compromising either static key later decrypts a recorded first-message payload. Transport keys are forward secret, with the spec §7.7 caveat for patterns starting with K: the responder is guaranteed only weak forward secrecy for the transport messages it sends until it receives a transport message from the initiator.',
+      forwardSecrecy: 'Message 1 is `e, es, ss`: its payload is encrypted using the two parties\' static keys before `ee` runs, so it is graded destination 2. An attacker who later gets the responder\'s static private key can decrypt a recorded first-message payload. The initiator\'s static key alone does not open it, because `es` also needs the initiator\'s deleted ephemeral key. Transport keys are forward secret, with the spec §7.7 caveat for patterns starting with K: the responder is guaranteed only weak forward secrecy for the transport messages it sends until it receives a transport message from the initiator.',
       identityHiding: 'Both static keys are pre-shared and neither is transmitted. Spec §7.8 grades both parties 5 — a passive attacker can still test a candidate (responder private key, initiator public key) pair against a recorded run.'
     }
   },
@@ -474,7 +474,7 @@ export const WHATS_NEW: Record<string, { from: string; text: string }> = {
   },
   XX: {
     from: 'NK',
-    text: 'New vs NK: the s and ss/se tokens, plus a 3rd message. Both sides now transmit their static keys — encrypted, once a k exists — so authentication becomes mutual and both identities stay hidden from on-path observers.'
+    text: 'New vs NK: the s and se tokens, plus a 3rd message. Both sides now transmit their static keys — encrypted, once a k exists — so authentication becomes mutual and both identities stay hidden from on-path observers.'
   },
   IKpsk2: {
     from: 'XX',
