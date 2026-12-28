@@ -1040,7 +1040,7 @@ main {
 #challenge details { padding: .8rem 1rem; }
 #challenge #student-trace { max-height: 20rem; overflow-y: auto; }
 /* The panel is narrow here, and three columns were too tight for the word Interrupted. */
-#challenge .student-workspace .ledger.student-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#challenge .ledger.student-ledger { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 /* This lab removes the browser's margins everywhere. The panel's text needs them back. */
 :where(#challenge) :is(h3, h4, p, ul, ol, dl, pre) { margin: revert; }
 :where(#challenge) :is(ul, ol) { padding: revert; }
