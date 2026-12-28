@@ -55,7 +55,8 @@ const escape = (value: string): string =>
 
 describe('Further reading data', () => {
   it('cites papers only from panels that are tabs on the page, with a note for each', () => {
-    expect(tabNames.size).toBe(6);
+    // Six exhibits and the Challenge.
+    expect(tabNames.size).toBe(7);
     for (const record of records) {
       const names = panelsOf(record);
       expect(record.note.startsWith(`${names[0]}: `), record.label).toBe(true);

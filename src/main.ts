@@ -4,6 +4,7 @@
  */
 
 import { initUI, renderPatternComparison, renderWireGuardPanel } from './ui';
+import { mountNoisePipeChallenge } from './student-challenge';
 import '../styles/main.css';
 
 function setupThemeToggle(): void {
@@ -29,4 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderWireGuardPanel();
   initUI();
   renderPatternComparison();
+  mountNoisePipeChallenge(document.querySelector<HTMLElement>('#challenge')!, () => {
+    document.querySelector<HTMLButtonElement>('#tab-challenge')!.click();
+  });
 });

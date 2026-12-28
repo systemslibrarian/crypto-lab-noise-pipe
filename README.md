@@ -31,6 +31,31 @@ After handshake completion, encrypt and decrypt plaintext messages using the der
 
 The **Break it** panel proves security properties by live attack rather than by badge — bit-flip tamper (AEAD tag), responder-static swap run as a genuine impersonation — the attacker holds the private key for the substituted `rs` and answers in the responder's place, so IK/NK/XK/KK complete the handshake with it and hand it the *same transport key* the initiator derived, while IKpsk2 refuses because the attacker never had the PSK — transport nonce reuse (leaking the plaintext XOR), PSK mismatch, message replay, and a **forward-secrecy demonstration**: it records a transport message, then "compromises" both static private keys *after the fact* and shows the recorded ciphertext still cannot be decrypted (the session key came from the discarded ephemeral DH), contrasted against a hypothetical static-only channel that the same attacker decrypts instantly.
 
+The last tab is a Python **Challenge**. Students predict which attacks on a handshake succeed.
+
+## Challenge: Which Attacks Succeed?
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-noise-pipe/#challenge) lets students write and run Python in the page. It has one exercise, at intermediate level.
+
+| The program receives | It must return |
+| --- | --- |
+| six attacks, each with a pattern, a kind of attack, a target and the secrets that were stolen, and the token lists of these patterns | a list of six answers: `True` if the attack succeeds, and `False` if not |
+
+A game is won only when all answers agree with the lab. The lab computes no outcome before it has the answers. It then plays every session with the handshake code of this page and really runs the attack: a swapped static key, a replayed message, or an attacker with stolen secrets.
+
+| Program | Predicted wins | Why |
+| --- | --- | --- |
+| The worked solution | every game | It asks whether the attacker can compute every value that is in the key. |
+| The starter, which answers `False` for everything | none | In every game at least two attacks succeed. |
+| A program that asks for one value instead of every value | none | In every game a stolen secret gives one value and another one is missing. |
+| The best guess without the facts | 1 in 50 | The answers are drawn first, and the 50 possible lists are equally likely. |
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. An exception, a wrong return type or a timeout stops the run as an error and is never counted as a win. A swap on a pattern without a static key of the responder is not in the game, as on the page.
+
+The rules of the game are in `src/challenge/which-attacks-succeed.ts`. Python runs in the browser with Pyodide, which is served from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `noise-pipe-python-kit.zip`, which plays the same game on your own computer. It needs Python 3.10 or newer and nothing else. Python's standard library has no AES-GCM, so the kit seals its records with HMAC. Its source is in [`python/`](python/), with its own [README](python/README.md).
+
 ## What Can Go Wrong
 
 - **Wrong pattern chosen for the threat model** — selecting NN when authentication is required means either party can be impersonated by anyone; Noise provides no runtime negotiation or fallback to detect this mismatch.
@@ -86,6 +111,13 @@ The handshake is a real, spec-faithful implementation (CipherState / SymmetricSt
 - **Verifies structural invariants and failure modes** across every advertised pattern: both parties derive matching transport keys, AEAD rejects bit-flips and wrong keys, a substituted responder static key lets an impersonator complete the handshake and derive the initiator's transport key (IK/NK/XK — the pre-known `rs` is trusted unconditionally) while IKpsk2 stops the same attacker for want of the PSK, mismatched PSKs break the handshake, and replayed first messages are (correctly) accepted since core Noise has no replay protection.
 
 These vectors caught a real bug during development: AES-GCM nonces were being encoded little-endian instead of big-endian, which silently corrupted every message after the first keyed one (`n >= 1`). The fix is anchored by the KATs above.
+
+The Challenge adds:
+
+- 11 unit tests: scenarios worked out by hand and run with the lab's own code, the win and lose check, fresh scenarios, and every refused answer.
+- 15 tests of the Python kit, which run with `npm test` and need only Python 3.10 or newer.
+- 13 browser tests that run real Python in the page, with an axe check of the finished panel at three widths.
+- `npm run test:challenge-mutations`, which makes 5 deliberate mistakes in the rules, one at a time, and requires a named test to fail for each. The record is `mutation-evidence-challenge.json`.
 
 ## Related Demos
 

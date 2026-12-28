@@ -1,0 +1,40 @@
+{
+  "recordedAt": "2026-12-28T01:15:21.856Z",
+  "testFile": "src/challenge",
+  "sourceSha256": "2bafa325a695c2b7c6043ba754937a6c6eb9f1f99d00af28d822d4a551bd6f87",
+  "baselineArtifactSha256": "590665aa27fe3f6cb761ad7cb55929d978db00551d4058a4152f3aa1cb0182f7",
+  "restoredArtifactSha256": "590665aa27fe3f6cb761ad7cb55929d978db00551d4058a4152f3aa1cb0182f7",
+  "mutations": [
+    {
+      "name": "a game with a wrong prediction is won",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "a8556605201a7632d44ebe59ca5d257d240448cc3b7792286152f639c4d853cc",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "a wrong prediction counts as right",
+      "file": "src/challenge/scenario-game.ts",
+      "artifactSha256": "9f27791fcfe0f33e41dd658339a5d65fecc38c6dcadd3b478bf9fb13a9c92372",
+      "failedTest": "is won only when every prediction is right"
+    },
+    {
+      "name": "the attacker always has the pre-shared key",
+      "file": "src/challenge/which-attacks-succeed.ts",
+      "artifactSha256": "e67ee51694f7dfcbd741227439ce931619cf99cb33898de4300898d0976efac0",
+      "failedTest": "reproduces every attack that was worked out by hand, with real handshakes"
+    },
+    {
+      "name": "an old message 3 is not sent again",
+      "file": "src/challenge/which-attacks-succeed.ts",
+      "artifactSha256": "9acefa4cab91d013ba0cee640a81d020e9b894142c4a3e3a6ee32d47979e244a",
+      "failedTest": "reproduces every attack that was worked out by hand, with real handshakes"
+    },
+    {
+      "name": "the attacker uses only the first key of a pair",
+      "file": "src/challenge/which-attacks-succeed.ts",
+      "artifactSha256": "4fd651f72f8cecfd9980586717a595e34819a5c814afd7b20ac2488f9ae747b3",
+      "failedTest": "reproduces every attack that was worked out by hand, with real handshakes"
+    }
+  ],
+  "allKilled": true
+}

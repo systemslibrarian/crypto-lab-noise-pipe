@@ -335,7 +335,7 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
 
   // ── The shell really rendered, in its shipped state ─────────────────────
   await expect(page.locator('main#main-content')).toHaveCount(1);
-  await expect(page.locator('[role="tab"]')).toHaveCount(6);
+  await expect(page.locator('[role="tab"]')).toHaveCount(7);
   await expect(page.locator('#tab-pattern')).toHaveAttribute('aria-selected', 'true');
   await expect(page.locator('[role="tabpanel"]:not([hidden])')).toHaveCount(1);
   await expect(page.locator('.guided-path-step')).toHaveCount(4);

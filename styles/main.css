@@ -416,12 +416,12 @@ main {
   scroll-margin-top: 4.75rem;
 }
 
-[role="tabpanel"] h2 {
+[role="tabpanel"]:not(:where(#challenge)) h2 {
   font-size: 1.25rem;
   margin-bottom: 0.5rem;
 }
 
-[role="tabpanel"] > p {
+[role="tabpanel"]:not(:where(#challenge)) > p {
   color: var(--text-secondary);
   font-size: 0.9375rem;
   margin-bottom: 1rem;
@@ -1000,6 +1000,49 @@ main {
 
 /* ----- Further reading, Related demos, footer (the shared end of the page) ----- */
 
+/* The Challenge. The shared panel brings its own stylesheet and reads the --student-* names;
+   they point at this lab's own colours. */
+.cl-hero + .challenge-callout { margin: 0; border: 1px solid var(--accent-primary); background: var(--bg-card); }
+.cl-hero + .challenge-callout a { color: var(--accent-primary); font-weight: 700; }
+#challenge {
+  --student-accent: var(--accent-primary);
+  --student-accent-hover: #8cc2ff;
+  --student-accent-ink: #0d1117;
+  --student-bg: var(--bg-primary);
+  --student-bg-raised: #262d37;
+  --student-surface: var(--bg-card);
+  --student-surface-2: #262d37;
+  --student-surface-3: #303845;
+  --student-border: #76818e;
+  --student-border-strong: #9aa5b1;
+  --student-text: var(--text-primary);
+  --student-text-dim: #cdd5dd;
+  --student-text-muted: #a5aeb8;
+  --student-neutral: #a5aeb8;
+  --student-neutral-bg: #262d37;
+  --student-ok: #56d364;
+  --student-ok-bg: #12291a;
+  --student-ok-ink: var(--text-primary);
+  --student-warning: #e3b341;
+  --student-warning-bg: #2e2511;
+  --student-alarm: #ff938c;
+  --student-alarm-bg: #3a1715;
+  --student-alarm-ink: var(--text-primary);
+  --student-mono: ui-monospace, Menlo, Consolas, monospace;
+  --student-display: system-ui, Arial, sans-serif;
+  scroll-margin-top: 5rem;
+  margin: 1.5rem 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  background: var(--bg-card);
+}
+#challenge details { padding: .8rem 1rem; }
+#challenge #student-trace { max-height: 20rem; overflow-y: auto; }
+/* This lab removes the browser's margins everywhere. The panel's text needs them back. */
+:where(#challenge) :is(h3, h4, p, ul, ol, dl, pre) { margin: revert; }
+:where(#challenge) :is(ul, ol) { padding: revert; }
+
 #further-reading,
 .related-demos,
 .scripture-footer { box-sizing: border-box; }
@@ -1106,15 +1149,16 @@ main {
   .step-navigation,
   .transport-demo,
   .breakit-btn,
-  .copy-btn {
+  .copy-btn,
+  #challenge {
     display: none;
   }
 
-  [role="tabpanel"] {
+  [role="tabpanel"]:not(#challenge) {
     display: block !important;
   }
 
-  [role="tabpanel"][hidden] {
+  [role="tabpanel"][hidden]:not(#challenge) {
     display: block !important;
   }
 }

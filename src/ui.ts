@@ -1,6 +1,7 @@
 /**
  * UI controller for crypto-lab-noise-pipe.
  * Manages six panels: Pattern, Handshake, Transport, Break it, Compare, WireGuard.
+ * The tabs also open the Challenge, which src/student-challenge.ts fills.
  */
 
 import {
@@ -62,8 +63,10 @@ function setupKeyboardShortcuts(): void {
   document.addEventListener('keydown', (e) => {
     const tag = (e.target as HTMLElement | null)?.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA' || (e.target as HTMLElement)?.isContentEditable) return;
+    // The Challenge panel has controls of its own, and a digit there must not change the tab.
+    if (e.target instanceof Element && e.target.closest('#challenge')) return;
 
-    if (e.key >= '1' && e.key <= '6') {
+    if (e.key >= '1' && e.key <= '7') {
       const tabs = document.querySelectorAll<HTMLButtonElement>('[role="tab"]');
       const idx = parseInt(e.key, 10) - 1;
       if (idx >= 0 && idx < tabs.length) {

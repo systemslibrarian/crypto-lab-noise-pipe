@@ -1,0 +1,287 @@
+{
+ "about": "Attacks with answers worked out by hand from the tokens of each pattern. The page and the kit both have to reproduce them.",
+ "scenarios": [
+  {
+   "why": "Long-term static keys are stolen after the session. Only a first message that was sealed before ee can be opened.",
+   "cases": [
+    {
+     "case": "A1",
+     "pattern": "NK",
+     "attack": "compromise",
+     "target": "message_1",
+     "stolen": [
+      "responder_static"
+     ],
+     "succeeds": true,
+     "because": "The key comes from es alone, and the static key of the responder computes es."
+    },
+    {
+     "case": "A2",
+     "pattern": "NK",
+     "attack": "compromise",
+     "target": "transport",
+     "stolen": [
+      "responder_static"
+     ],
+     "succeeds": false,
+     "because": "The transport key also needs ee, and both ephemeral keys are gone."
+    },
+    {
+     "case": "A3",
+     "pattern": "IK",
+     "attack": "compromise",
+     "target": "message_1",
+     "stolen": [
+      "responder_static"
+     ],
+     "succeeds": true,
+     "because": "The key comes from es and ss, and the static key of the responder computes both."
+    },
+    {
+     "case": "A4",
+     "pattern": "IK",
+     "attack": "compromise",
+     "target": "message_1",
+     "stolen": [
+      "initiator_static"
+     ],
+     "succeeds": false,
+     "because": "The static key of the initiator computes ss but not es."
+    },
+    {
+     "case": "A5",
+     "pattern": "KK",
+     "attack": "compromise",
+     "target": "transport",
+     "stolen": [
+      "initiator_static",
+      "responder_static"
+     ],
+     "succeeds": false,
+     "because": "The two static keys compute es, ss and se, but not ee."
+    },
+    {
+     "case": "A6",
+     "pattern": "XX",
+     "attack": "compromise",
+     "target": "transport",
+     "stolen": [
+      "initiator_static",
+      "responder_static"
+     ],
+     "succeeds": false,
+     "because": "The two static keys compute es and se, but not ee."
+    }
+   ]
+  },
+  {
+   "why": "Ephemeral keys are stolen as well. Every value in the key has to be known.",
+   "cases": [
+    {
+     "case": "A1",
+     "pattern": "NN",
+     "attack": "compromise",
+     "target": "transport",
+     "stolen": [
+      "initiator_ephemeral"
+     ],
+     "succeeds": true,
+     "because": "ee is the only secret value, and one of its two private keys is enough."
+    },
+    {
+     "case": "A2",
+     "pattern": "XX",
+     "attack": "compromise",
+     "target": "transport",
+     "stolen": [
+      "responder_static",
+      "responder_ephemeral"
+     ],
+     "succeeds": true,
+     "because": "The responder computes ee and se with its ephemeral key and es with its static key."
+    },
+    {
+     "case": "A3",
+     "pattern": "XX",
+     "attack": "compromise",
+     "target": "transport",
+     "stolen": [
+      "initiator_ephemeral"
+     ],
+     "succeeds": false,
+     "because": "The ephemeral key of the initiator computes ee and es, but not se."
+    },
+    {
+     "case": "A4",
+     "pattern": "XX",
+     "attack": "compromise",
+     "target": "message_2",
+     "stolen": [
+      "initiator_ephemeral"
+     ],
+     "succeeds": true,
+     "because": "Message 2 needs only ee and es. The token se comes later, in message 3."
+    },
+    {
+     "case": "A5",
+     "pattern": "IK",
+     "attack": "compromise",
+     "target": "message_1",
+     "stolen": [
+      "initiator_ephemeral",
+      "responder_ephemeral"
+     ],
+     "succeeds": false,
+     "because": "The ephemeral key of the initiator computes es, but ss needs a static key."
+    },
+    {
+     "case": "A6",
+     "pattern": "IKpsk2",
+     "attack": "compromise",
+     "target": "transport",
+     "stolen": [
+      "initiator_static",
+      "responder_static",
+      "initiator_ephemeral",
+      "responder_ephemeral"
+     ],
+     "succeeds": false,
+     "because": "Every Diffie-Hellman value is known, but the pre-shared key is missing."
+    }
+   ]
+  },
+  {
+   "why": "Swapped static keys and replayed messages.",
+   "cases": [
+    {
+     "case": "A1",
+     "pattern": "IK",
+     "attack": "static_key_swap",
+     "target": "transport",
+     "stolen": [],
+     "succeeds": true,
+     "because": "The initiator trusts the swapped key, and nothing else can stop the attacker."
+    },
+    {
+     "case": "A2",
+     "pattern": "IKpsk2",
+     "attack": "static_key_swap",
+     "target": "transport",
+     "stolen": [],
+     "succeeds": false,
+     "because": "Message 2 is sealed under a key that contains the pre-shared key."
+    },
+    {
+     "case": "A3",
+     "pattern": "IKpsk2",
+     "attack": "static_key_swap",
+     "target": "transport",
+     "stolen": [
+      "psk"
+     ],
+     "succeeds": true,
+     "because": "With the pre-shared key the attacker computes everything that the responder computes."
+    },
+    {
+     "case": "A4",
+     "pattern": "KK",
+     "attack": "replay",
+     "target": "message_1",
+     "stolen": [],
+     "succeeds": true,
+     "because": "Message 1 is sealed under es and ss, which do not contain a fresh key of the responder."
+    },
+    {
+     "case": "A5",
+     "pattern": "XX",
+     "attack": "replay",
+     "target": "message_3",
+     "stolen": [],
+     "succeeds": false,
+     "because": "Message 3 is sealed under ee, which contains the old ephemeral key of the responder."
+    },
+    {
+     "case": "A6",
+     "pattern": "XN",
+     "attack": "replay",
+     "target": "message_3",
+     "stolen": [],
+     "succeeds": false,
+     "because": "Message 3 is sealed under ee, which contains the old ephemeral key of the responder."
+    }
+   ]
+  },
+  {
+   "why": "Payloads in the clear, and what the pre-shared key of IKpsk2 protects.",
+   "cases": [
+    {
+     "case": "A1",
+     "pattern": "NN",
+     "attack": "compromise",
+     "target": "message_1",
+     "stolen": [
+      "responder_ephemeral"
+     ],
+     "succeeds": true,
+     "because": "There is no key before ee, so this payload is sent in the clear."
+    },
+    {
+     "case": "A2",
+     "pattern": "IX",
+     "attack": "compromise",
+     "target": "message_1",
+     "stolen": [
+      "initiator_static"
+     ],
+     "succeeds": true,
+     "because": "Message 1 has no secret token, so its payload is sent in the clear."
+    },
+    {
+     "case": "A3",
+     "pattern": "IKpsk2",
+     "attack": "compromise",
+     "target": "message_1",
+     "stolen": [
+      "responder_static"
+     ],
+     "succeeds": true,
+     "because": "The pre-shared key is mixed in with message 2, which is too late for message 1."
+    },
+    {
+     "case": "A4",
+     "pattern": "IKpsk2",
+     "attack": "compromise",
+     "target": "message_2",
+     "stolen": [
+      "responder_static",
+      "responder_ephemeral"
+     ],
+     "succeeds": false,
+     "because": "The keys of the responder compute es, ss, ee and se, but the pre-shared key is missing."
+    },
+    {
+     "case": "A5",
+     "pattern": "IKpsk2",
+     "attack": "compromise",
+     "target": "message_2",
+     "stolen": [
+      "responder_static",
+      "responder_ephemeral",
+      "psk"
+     ],
+     "succeeds": true,
+     "because": "The keys of the responder compute es, ss, ee and se, and the pre-shared key is known too."
+    },
+    {
+     "case": "A6",
+     "pattern": "IKpsk2",
+     "attack": "replay",
+     "target": "message_1",
+     "stolen": [],
+     "succeeds": true,
+     "because": "The real responder has the pre-shared key, and message 1 contains nothing that shows its age."
+    }
+   ]
+  }
+ ]
+}
