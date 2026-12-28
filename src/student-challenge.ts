@@ -11,7 +11,7 @@ export function mountNoisePipeChallenge(panel: HTMLElement, reveal: () => void):
     intro:
       'In Break it you ran attacks one at a time and saw the result. Now you get six attacks on different patterns, and the attacker has stolen different secrets each time. You write the rule that says which attacks work. Then the lab runs every handshake and every attack with its own code, and compares.',
     rules:
-      'TODO rules',
+      'Every game has 6 new attacks. At least 2 of them succeed, and at least 2 fail. There are 50 possible lists of answers and all are equally likely, so guessing wins about 1 game in 50. You win a game when all 6 predictions are right. An exception, a wrong return type or a timeout stops the run as an error, and an error is never counted as a win.',
     exercise: {
       id: 'which-attacks-succeed',
       label: 'Judge six attacks',
