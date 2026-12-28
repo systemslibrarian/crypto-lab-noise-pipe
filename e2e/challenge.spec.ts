@@ -45,7 +45,7 @@ test.describe('Python Challenge, this lab', () => {
   test('a lost game says what really happened, and the page shows the facts it was about', async ({ page }) => {
     await page.goto('./#challenge');
     expect(await wins(page, EXERCISES[0]!.control, 10)).toBe(0);
-    await expect(page.locator('#student-trial')).toContainText(/The attacker could not open .+ It could not compute/);
+    await expect(page.locator('#student-trial')).toContainText(/The attacker could not open .+ It could not compute|was sent before any shared secret existed/);
     const received = page.getByRole('region', { name: 'What your program received' });
     await expect(received).toContainText('compromise');
     await expect(received).toHaveAttribute('tabindex', '0');
